@@ -586,6 +586,7 @@ function App() {
   function navigate(target: Page) {
     setPage(target)
     setMobileMenu(false)
+    setShowMobileQuick(false)
   }
 
   const connectionLabel = !isSupabaseConfigured
@@ -2463,6 +2464,14 @@ function App() {
         }}
       />
 
+      {showMobileQuick && (
+        <button
+          type="button"
+          className="mobile-more-backdrop"
+          aria-label="Close quick menu"
+          onClick={() => setShowMobileQuick(false)}
+        />
+      )}
       <div className="mobile-bottom-nav">
         {[navItems[0], navItems[1], navItems[2], navItems[7]].map((item) => {
           const Icon = item.icon
@@ -2473,24 +2482,33 @@ function App() {
             </button>
           )
         })}
-        <button onClick={() => setShowMobileQuick(!showMobileQuick)}>
+        <button
+          className={
+            ['Display', 'Personality', 'Weather', 'Notifications', 'Settings'].includes(page) ? 'active' : ''
+          }
+          onClick={() => setShowMobileQuick((v) => !v)}
+        >
           <MoreHorizontal size={18} />
           <span>More</span>
         </button>
       </div>
       {showMobileQuick && (
         <div className="mobile-more-menu">
-          {navItems.slice(3).map((item) => (
-            <button
-              key={item.name}
-              onClick={() => {
-                navigate(item.name)
-                setShowMobileQuick(false)
-              }}
-            >
-              {item.name}
-            </button>
-          ))}
+          {navItems
+            .filter((item) => !['Dashboard', 'Emotion Studio', 'Clock & Time', 'Devices'].includes(item.name))
+            .map((item) => {
+              const Icon = item.icon
+              return (
+                <button
+                  key={item.name}
+                  className={page === item.name ? 'active' : ''}
+                  onClick={() => navigate(item.name)}
+                >
+                  <Icon size={15} />
+                  <span>{item.name}</span>
+                </button>
+              )
+            })}
         </div>
       )}
     </div>
