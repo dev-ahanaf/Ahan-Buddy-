@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+.DS_Store
+**/.temp/
+/supabase/
+firmware/DeskBuddyCloud/config.h
+firmware/DeskBuddyCloud/build/
